@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Counter App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #151515;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #242424;
+            padding: 40px;
+            width: 320px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px black;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        #count {
+            font-size: 75px;
+            color: #00e5a0;
+            margin: 25px 0;
+        }
+
+        button {
+            padding: 13px 18px;
+            margin: 7px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .increase {
+            background: #16a36a;
+        }
+
+        .decrease {
+            background: #e04b4b;
+        }
+
+        .reset {
+            background: #555;
+        }
+
+        .plus {
+            background: #e69525;
+            width: 90%;
+        }
+
+        p {
+            color: #aaa;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Counter App</h1>
+
+        <p>Current Count</p>
+
+        <h2 id="count">0</h2>
+
+        <button class="decrease" onclick="decrease()">
+            - Decrease
+        </button>
+
+        <button class="increase" onclick="increase()">
+            + Increase
+        </button>
+
+        <br>
+
+        <button class="reset" onclick="reset()">
+            Reset
+        </button>
+
+        <br>
+
+        <button class="plus" onclick="increaseByFive()">
+            Increase by 5
+        </button>
+
+    </div>
+
+    <script>
+
+        let count = 0;
+
+        function updateCount() {
+
+            document.getElementById("count").innerHTML = count;
+
+            if (count > 0) {
+                document.getElementById("count").style.color = "#00e5a0";
+            }
+            else if (count < 0) {
+                document.getElementById("count").style.color = "red";
+            }
+            else {
+                document.getElementById("count").style.color = "white";
+            }
+
+        }
+
+        function increase() {
+            count++;
+            updateCount();
+        }
+
+        function decrease() {
+            if (count > 0) {
+                count--;
+            }
+            updateCount();
+        }
+
+        function reset() {
+            count = 0;
+            updateCount();
+        }
+
+        function increaseByFive() {
+            count += 5;
+            updateCount();
+        }
+
+    </script>
+
+</body>
+</html>
